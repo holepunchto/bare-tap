@@ -42,14 +42,20 @@ declare class TAP {
   doesNotThrow(fn: () => unknown, message?: string): void
   doesNotThrow(fn: () => unknown, error: ExpectedError, message?: string): void
 
-  rejects(fn: Promise<unknown> | (() => Promise<unknown>), message?: string): Promise<void>
+  rejects(
+    fn: Promise<unknown> | (() => Promise<unknown>),
+    message?: string
+  ): Promise<void>
   rejects(
     fn: Promise<unknown> | (() => Promise<unknown>),
     error: ExpectedError,
     message?: string
   ): Promise<void>
 
-  doesNotReject(fn: Promise<unknown> | (() => Promise<unknown>), message?: string): Promise<void>
+  doesNotReject(
+    fn: Promise<unknown> | (() => Promise<unknown>),
+    message?: string
+  ): Promise<void>
   doesNotReject(
     fn: Promise<unknown> | (() => Promise<unknown>),
     error: ExpectedError,
@@ -90,7 +96,11 @@ declare class Test extends TAP {
  * once the last one has finished. Resolves with whether the test passed.
  */
 declare function test(name: string, fn: TestFunction): Promise<boolean>
-declare function test(name: string, opts: TestOptions, fn: TestFunction): Promise<boolean>
+declare function test(
+  name: string,
+  opts: TestOptions,
+  fn: TestFunction
+): Promise<boolean>
 
 declare namespace test {
   /** Declare a test that is reported as skipped instead of run. */
